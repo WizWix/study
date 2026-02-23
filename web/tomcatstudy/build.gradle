@@ -1,0 +1,42 @@
+plugins {
+  id 'java'
+  id 'war'
+}
+
+group 'my'
+version '1.0-SNAPSHOT'
+
+repositories {
+  mavenCentral()
+}
+
+sourceSets.main {
+  java.srcDirs = ['src/java']
+  resources.srcDirs = ['src/resources']
+}
+
+war { webAppDirectory = file('src/webapp') }
+
+dependencies {
+  // JetBrains Annotations
+  implementation('org.jetbrains:annotations:26.0.2-1')
+  // Project Lombok
+  compileOnly('org.projectlombok:lombok:1.18.42')
+  annotationProcessor('org.projectlombok:lombok:1.18.42')
+  // Jakarta EE
+  compileOnly('jakarta.platform:jakarta.jakartaee-web-api:11.0.0')
+  // JDBC
+  implementation('com.oracle.database.jdbc.debug:ojdbc11_g:21.19.0.0')
+  implementation('com.mysql:mysql-connector-j:9.5.0')
+  // JSTL
+  implementation('jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2')
+  implementation('org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1')
+}
+
+tasks.withType(Test).configureEach { enabled = false }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(JavaExec).configureEach {
+  jvmArgs('-Dfile.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Dsun.stderr.encoding=UTF-8')
+  doFirst { println('\u001B[33m' + '='.repeat(120) + '\u001B[0m') }
+  doLast { println('\u001B[33m' + '='.repeat(120) + '\u001B[0m') }
+}

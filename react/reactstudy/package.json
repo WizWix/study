@@ -1,0 +1,63 @@
+{
+  "name": "reactstudy",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "craco build",
+    "start": "craco start",
+    "news": "bun src/components/ch14_api/news_api.js",
+    "redux": "bun src/components/ch16_redux/redux_app.html"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "prettier": {
+    "printWidth": 250,
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "useTabs": false
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "prettier"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.11.2",
+    "axios": "^1.13.2",
+    "bootstrap": "^5.3.8",
+    "include-media": "^2.0.0",
+    "jquery": "^3.7.1",
+    "open-color": "^1.9.1",
+    "react": "^19.2.3",
+    "react-cookies": "^0.1.1",
+    "react-dom": "^19.2.3",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.12.0",
+    "react-scripts": "5.0.1",
+    "reactstrap": "^9.2.3",
+    "redux": "^5.0.1",
+    "redux-actions": "^3.0.3",
+    "styled-components": "^6.3.8",
+    "sweetalert2": "^11.26.17"
+  },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "@types/redux-actions": "^2.6.5",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.0",
+    "sass": "^1.97.2"
+  }
+}

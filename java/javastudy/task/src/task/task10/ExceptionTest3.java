@@ -1,0 +1,24 @@
+package task.task10;
+
+import org.jetbrains.annotations.NotNull;
+
+public class ExceptionTest3 {
+  public static void main(String @NotNull [] args) {
+    try {
+      String a0 = (args.length > 0) ? args[0] : "100";
+      int num = Integer.parseInt(a0);
+      int result = 10 / num;
+      System.out.println("Result = " + result);
+    } catch (ArrayIndexOutOfBoundsException e) {
+      System.out.println("인자가 없어요. (실행 인자 입력 필요)");
+      return;
+    } catch (NumberFormatException e) {
+      System.out.println("그러면 안 돼요. (정수 해석 실패)");
+      return;
+    } catch (ArithmeticException e) {
+      System.out.println("그러면 안 돼요. (0으로 나누기)");
+      return;
+    }
+    System.out.println("반드시 실행될 영역");
+  }
+}

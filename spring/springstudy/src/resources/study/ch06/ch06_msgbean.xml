@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+  <context:annotation-config/>
+  <context:component-scan base-package="study.ch06_lifecycle.scope"/>
+  <bean id="ch06_msgBean2" class="study.ch06_lifecycle.message.bean.C06_MessageBeanImpl" init-method="init" destroy-method="destroy">
+    <property name="name" value="홍길동"/>
+    <property name="greeting" value="안녕하세요, "/>
+  </bean>
+  <bean class="study.ch06_lifecycle.message.CustomBeanPostProcessor"/>
+</beans>

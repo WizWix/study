@@ -1,0 +1,45 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "craco build",
+    "start": "craco start"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.11.2",
+    "axios": "^1.13.3",
+    "classnames": "^2.5.1",
+    "immer": "^11.1.3",
+    "open-color": "^1.9.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-icons": "^5.5.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.13.0",
+    "redux-actions": "^3.0.3",
+    "redux-saga": "^1.4.2",
+    "styled-components": "^6.3.8"
+  },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "@redux-devtools/core": "^4.1.1",
+    "@types/react": "^19.2.9",
+    "@types/react-dom": "^19.2.3",
+    "@types/redux-actions": "^2.6.5",
+    "react-scripts": "5.0.1",
+    "sass": "^1.97.3"
+  }
+}

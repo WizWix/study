@@ -1,0 +1,114 @@
+-- Login as Madang
+CLEAR SCREEN;
+
+-- 01: 마당서점의 고객별 판매액을 보이시오 (고객이름과 고객별 판매액 출력)
+SELECT
+  C.NAME,
+  SUM (O.SALEPRICE)
+FROM
+       MADANG.ORDERS O
+  JOIN MADANG.CUSTOMER C USING (CUSTOMERID)
+GROUP BY
+  C.NAME;
+-- 02: Orders 테이블에 각 주문에 맞는 도서이름을 입력하시오
+SELECT
+  C.NAME,
+  B.BOOKNAME,
+  O.SALEPRICE,
+  TO_CHAR (O.ORDERDATE, 'YYYY/MM/DD') AS "ORDER DATE"
+FROM
+       MADANG.ORDERS O
+  JOIN MADANG.BOOK     B USING (BOOKID)
+  JOIN MADANG.CUSTOMER C USING (CUSTOMERID)
+ORDER BY
+  O.ORDERID;
+-- 03: 고객번호가 2 이하인 고객의 판매액을 보이시오 (고객이름과 고객별 판매액 출력).
+SELECT
+  C.NAME,
+  SUM (O.SALEPRICE)
+FROM
+       MADANG.ORDERS O
+  JOIN MADANG.CUSTOMER C ON O.CUSTOMERID = C.CUSTOMERID
+WHERE
+  O.CUSTOMERID <= 2
+GROUP BY
+  C.NAME,
+  O.CUSTOMERID
+ORDER BY
+  O.CUSTOMERID;
+-- 04: 평균주문금액 이하의 주문에 대해서 주문번호와 금액을 보이시오
+SELECT
+  O.ORDERID,
+  O.SALEPRICE,
+  A.AVG
+FROM
+       MADANG.ORDERS O
+  CROSS JOIN (
+    SELECT
+      ROUND (AVG (SALEPRICE), 2) AS AVG
+    FROM
+      MADANG.ORDERS
+  ) A
+WHERE
+  O.SALEPRICE <= A.AVG;
+-- 05: 각 고객의 평균주문금액보다 큰 금액의 주문 내역에 대해서 주문번호, 고객번호, 금액을 보이시오
+SELECT
+  O.ORDERID,
+  O.CUSTOMERID,
+  O.SALEPRICE,
+  A.AVG
+FROM
+       MADANG.ORDERS O
+  JOIN (
+    SELECT
+      CUSTOMERID,
+      ROUND (AVG (SALEPRICE), 2) AS AVG
+    FROM
+      MADANG.ORDERS
+    GROUP BY
+      CUSTOMERID
+  ) A ON O.CUSTOMERID = A.CUSTOMERID
+         AND O.SALEPRICE > A.AVG;
+-- 06: 대한민국에 거주하는 고객에게 판매한 도서의 총판매액을 구하시오
+SELECT
+  SUM (O.SALEPRICE)
+FROM
+       MADANG.ORDERS O
+  JOIN (
+    SELECT
+      CUSTOMERID
+    FROM
+      MADANG.CUSTOMER
+    WHERE
+      ADDRESS LIKE '대한민국%'
+  ) USING (CUSTOMERID);
+-- 07: 3번 고객이 주문한 도서의 최고 금액 보다 더 비싼 도서를 구입한 주문의 주문변호와 금액을 보이시오
+SELECT
+  O.ORDERID,
+  O.SALEPRICE
+FROM
+  MADANG.ORDERS O
+WHERE
+  O.SALEPRICE > (
+    SELECT
+      MAX (SALEPRICE)
+    FROM
+      MADANG.ORDERS
+    WHERE
+      CUSTOMERID = 3
+  );
+-- 08: EXISTS 연산자를 사용하여 대한민국에 거주하는 고객에게 판매한 도서의 총 판매액을 구하시오
+SELECT
+  SUM (O.SALEPRICE)
+FROM
+  MADANG.ORDERS O
+WHERE
+  EXISTS (
+    SELECT
+      C.CUSTOMERID
+    FROM
+      MADANG.CUSTOMER C
+    WHERE
+        C.CUSTOMERID = O.CUSTOMERID
+      AND C.ADDRESS LIKE '대한민국%'
+  );

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<button onclick="loadDocFetch()">Change Content (fetch)</button>
+<button onclick="loadDocXHR()">Change Content (XMLHttpRequest)</button>
+<div id="demo"></div>
+<script>
+  function loadDocFetch() {
+    fetch('/resources/sample.txt')
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP error: Status ${res.status}`);
+          return res.text();
+        })
+        .then((data) => {
+          document.getElementById('demo').innerHTML = data;
+        })
+        .catch((err) => {
+          console.error('Fetch error:', err);
+        });
+  }
+
+  function loadDocXHR() {
+    const xhr = new XMLHttpRequest();
+    xhr.onload = () => {
+      document.getElementById('demo').innerHTML = xhr.responseText;
+    };
+    xhr.open('GET', '/resources/sample.txt');
+    xhr.send();
+  }
+</script>
+</body>
+</html>

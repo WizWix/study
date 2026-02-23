@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thymeleaf Sample</title>
+  <link rel="stylesheet" th:href="@{/css/normalize.css}"/>
+</head>
+<body>
+<h1>Thymeleaf 링크 처리 예제</h1>
+<hr>
+<a href="/s/05/board"></a>
+<a th:href="@{/s/05/param(param1 = '파라미터 1', param2 = '파라미터 2')}">파라미터 전달</a>
+</body>
+</html>

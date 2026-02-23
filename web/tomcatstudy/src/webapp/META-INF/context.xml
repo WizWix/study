@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+  <Resource name="JDBC/Oracle" auth="Container" type="javax.sql.DataSource" username="javalink" password="javalink"
+            driverClassName="oracle.jdbc.OracleDriver" factory="org.apache.tomcat.dbcp.dbcp2.BasicDataSourceFactory"
+            url="jdbc:oracle:thin:@localhost:1521:orcl" maxTotal="500" maxIdle="100"/>
+</Context>

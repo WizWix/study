@@ -1,0 +1,6 @@
+-- 번호 자동 증가
+-- Oracle:
+--   CREATE SEQUENCE name_seq;
+--   INSERT INTO table VALUES (name_seq.NEXTVAL(), )
+-- MySQL: AUTO_INCREMENT
+--   CREATE TABLE table (id NUMERIC PRIMARY KEY AUTO_INCREMENT)

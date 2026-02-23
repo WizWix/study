@@ -1,0 +1,42 @@
+table.list, table.view {
+  table-layout: fixed;
+  width: 80%;
+  max-width: 100%;
+  min-width: 500px;
+}
+
+table.view th {
+  width: 80px;
+}
+
+table.list td, table.view td {
+  word-break: break-all;
+}
+
+table.list td.wrap, table.view td.wrap {
+  white-space: pre-wrap;
+}
+
+table.view td input, table.view td textarea {
+  width: 95%;
+}
+
+.w-35px {
+  width: 35px;
+}
+
+.w-75px {
+  width: 75px;
+}
+
+.w-100px {
+  width: 100px;
+}
+
+.mw-150px {
+  min-width: 150px;
+}
+
+.mw-400px {
+  min-width: 400px;
+}

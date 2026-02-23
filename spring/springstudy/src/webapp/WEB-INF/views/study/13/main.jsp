@@ -1,0 +1,25 @@
+<%@ page contentType="text/html; charset=utf-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>메인</title>
+</head>
+<body>
+<c:if test="${empty authInfo}">
+  <p>환영합니다.</p>
+  <p>
+    <a href="<c:url value="/study/13/register/step1" />">[회원 가입하기]</a>
+    <a href="<c:url value="/study/13/login" />">[로그인]</a>
+  </p>
+</c:if>
+
+<c:if test="${not empty authInfo}">
+  <p>${authInfo.name}님, 환영합니다.</p>
+  <p>
+    <a href="<c:url value="/study/13/edit/changePassword" />">[비밀번호 변경]</a>
+    <a href="<c:url value="/study/13/logout" />">[로그아웃]</a>
+  </p>
+</c:if>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+<button id="btn">Get External Content</button>
+<div id="demo"></div>
+<hr>
+<p><a onclick="loadMenu1()" href="#">메뉴 보기 1</a></p>
+<p><a onclick="loadMenu2()" href="#">메뉴 보기 2</a></p>
+<div id="menu">
+
+</div>
+<script>
+  $(document).ready(() => {
+    $('button#btn').click(() => {
+      $('div#demo').load('/resources/sample.txt p#l2', (resText, status, xhr) => {
+        if (status === 'success') alert('External content load successfully');
+        else if (status === 'error') alert('Error: ' + xhr.status + ': ' + xhr.statusText);
+      });
+    });
+  });
+
+  function loadMenu1() {
+    $("div#menu").load('/ajax/menu.html')
+  }
+
+  function loadMenu2() {
+    $("div#menu").load('/ajax/menu.html #menu-list')
+  }
+</script>
+</body>
+</html>

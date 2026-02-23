@@ -1,0 +1,170 @@
+-- Login as Madang
+CLEAR SCREEN;
+-- 01: 모든 도서의 이름과가격을 검색하시오
+SELECT
+  BOOKNAME,
+  PRICE
+FROM
+  MADANG.BOOK;
+-- 02: 모든 도서의 도서번호 도서이름， 출판사 가격을 검색하시오
+SELECT
+  BOOKID,
+  BOOKNAME,
+  PUBLISHER
+FROM
+  MADANG.BOOK;
+-- 03:  도서 테이블에 있는 모든 출판사를 검색하시오
+SELECT
+  PUBLISHER
+FROM
+  MADANG.BOOK
+GROUP BY
+  PUBLISHER;
+-- 04: 가격이 20,000원 미만인 도서를 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER,
+  PRICE
+FROM
+  MADANG.BOOK
+WHERE
+  PRICE < 20000;
+-- 05: 가격이 10,000원 이상 20,000원 이하인 도서를 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER,
+  PRICE
+FROM
+  MADANG.BOOK
+WHERE
+    PRICE >= 10000
+  AND PRICE <= 20000;
+-- 06: 출판사가 ‘굿스포츠’ 혹은 ‘대한미디어’인 도서를 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER
+FROM
+  MADANG.BOOK
+WHERE
+  PUBLISHER = '굿스포츠'
+  OR PUBLISHER = '대한미디어';
+-- 07: '축구의 역사’를 출간한 출핀사를 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER
+FROM
+  MADANG.BOOK
+WHERE
+  BOOKNAME = '축구의 역사';
+-- 08: 도서이름에 ‘축구’가 포함된 출판사를 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER
+FROM
+  MADANG.BOOK
+WHERE
+  BOOKNAME LIKE '%축구%';
+-- 09: 도서이름의 왼쪽 두 번째 위치에 ‘구’라는 문자열을 갖는 도서를 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER
+FROM
+  MADANG.BOOK
+WHERE
+  BOOKNAME LIKE '_구%';
+-- 10: 축구에 관한 도서 중 가격이 20,000원 이상인 도서를 검색히시오.
+SELECT
+  BOOKNAME,
+  PUBLISHER,
+  PRICE
+FROM
+  MADANG.BOOK
+WHERE
+  BOOKNAME LIKE '%축구%'
+  AND PRICE >= 20000;
+-- 11 (Same with 006)
+-- 12: 도서를 이름순으로 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER
+FROM
+  MADANG.BOOK
+ORDER BY
+  BOOKNAME;
+-- 13: 도서를 가격순으로 검색하고 가격이 같으면 이름순으로 검색하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER,
+  PRICE
+FROM
+  MADANG.BOOK
+ORDER BY
+  PRICE,
+  BOOKNAME;
+-- 14: 도서를 가격의 내림차순으로 검색하시오. 만약 가격이 같다연 출판사의 오름차순으로 출력하시오
+SELECT
+  BOOKNAME,
+  PUBLISHER,
+  PRICE
+FROM
+  MADANG.BOOK
+ORDER BY
+  PRICE DESC,
+  PUBLISHER;
+-- 15: 고객이 주문한 도서의 총판매액을 구하시오
+SELECT
+  SUM (SALEPRICE)
+FROM
+  MADANG.ORDERS
+GROUP BY
+  CUSTOMERID
+ORDER BY
+  CUSTOMERID;
+-- 16: 2번 김연아 고객이 주문한 도서의 총판매액을 구하시오
+SELECT
+  C.NAME,
+  SUM (O.SALEPRICE) AS TOTAL_SALES
+FROM
+       MADANG.ORDERS O
+  INNER JOIN MADANG.CUSTOMER C ON O.CUSTOMERID = C.CUSTOMERID
+WHERE
+  C.NAME = '김연아'
+GROUP BY
+  C.NAME;
+-- 17: 고객이 주문한 도서의 총판매액，평균값, 최저가, 최고가를 구하시오
+SELECT
+  SUM (SALEPRICE),
+  ROUND (AVG (SALEPRICE), 2),
+  MIN (SALEPRICE),
+  MAX (SALEPRICE)
+FROM
+  MADANG.ORDERS;
+-- 18: 마당서점의 도서 판매 건수를구하시오
+SELECT
+  COUNT (ORDERID)
+FROM
+  MADANG.ORDERS;
+-- 19: 고객별로 주문한 도서의 총수랑과 총 판매액을 구하시오
+SELECT
+  CUSTOMERID,
+  COUNT (ORDERID),
+  SUM (SALEPRICE)
+FROM
+  MADANG.ORDERS
+GROUP BY
+  CUSTOMERID
+ORDER BY
+  CUSTOMERID;
+-- 20: 가격이 8,000원 이상인 도서를 구매한 고객에 대하여 고객별 주문 도서의 총수량을 구하시오 단， 두 권 이상 구매한 고객만 구하시오
+SELECT
+  CUSTOMERID,
+  COUNT (ORDERID)
+FROM
+  MADANG.ORDERS
+GROUP BY
+  CUSTOMERID
+ORDER BY
+  CUSTOMERID
+WHERE
+    COUNT (ORDERID) >= 2
+  AND SALEPRICE >= 8000;

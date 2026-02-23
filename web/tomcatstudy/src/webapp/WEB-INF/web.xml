@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+  <!-- Allow listing -->
+  <!--
+  <servlet>
+    <servlet-name>default</servlet-name>
+    <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
+    <init-param>
+      <param-name>debug</param-name>
+      <param-value>0</param-value>
+    </init-param>
+    <init-param>
+      <param-name>listings</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>sortListings</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>sortDirectoriesFirst</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>default</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+  -->
+  <!-- TAGLIB -->
+  <jsp-config>
+    <taglib>
+      <taglib-uri>strext</taglib-uri>
+      <taglib-location>/WEB-INF/tlds/StringExtension.tld</taglib-location>
+    </taglib>
+  </jsp-config>
+  <!-- STUDY -->
+  <servlet>
+    <servlet-name>study-03-formresult</servlet-name>
+    <jsp-file>/study/03/result.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>study-03-formresult</servlet-name>
+    <url-pattern>/study/03/result</url-pattern>
+  </servlet-mapping>
+  <!-- TASK -->
+  <servlet>
+    <servlet-name>task-06-new</servlet-name>
+    <jsp-file>/task/06/new.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>task-06-new</servlet-name>
+    <url-pattern>/task/06/new</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>task-10-animal</servlet-name>
+    <jsp-file>/task/10/fav/animal.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>task-10-animal</servlet-name>
+    <url-pattern>/task/10/fav/animal</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>task-10-result</servlet-name>
+    <jsp-file>/task/10/fav/result.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>task-10-result</servlet-name>
+    <url-pattern>/task/10/fav/result</url-pattern>
+  </servlet-mapping>
+</web-app>

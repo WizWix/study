@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thymeleaf Sample</title>
+  <link rel="stylesheet" th:href="@{/css/normalize.css}"/>
+  <link rel="stylesheet" th:href="@{/css/sc05/style.css}"/>
+</head>
+<body>
+<h1>상품 데이터 목록</h1>
+<hr>
+<table>
+  <tr>
+    <th>순번</th>
+    <th>상품명</th>
+    <th>상품설명</th>
+    <th>가격</th>
+    <th>상품등록일</th>
+  </tr>
+  <tr th:each="i : ${shopItems}">
+    <td th:text="${i.id}">순번</td>
+    <td th:text="${i.itemName}">상품명</td>
+    <td th:text="${i.itemDetail}">상품설명</td>
+    <td th:text="${i.price}">가격</td>
+    <td th:text="${#temporals.format(i.regTime, 'yyyy.MM.dd HH:MM:ss')}">상품등록일</td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" th:href="@{/css/normalize.css}"/>
+  <link rel="stylesheet" th:href="@{/css/sc05/style.css}"/>
+</head>
+<body>
+<h1>타임리프 예제 테이블</h1>
+<hr>
+<table>
+  <tr>
+    <th>번호</th>
+    <th>제목</th>
+    <th>작성자</th>
+    <th>날짜</th>
+  </tr>
+  <tr th:each="b : ${boards}">
+    <td th:text="${b.no}">번호</td>
+    <td th:text="${b.title}">제목</td>
+    <td th:text="${b.writer}">작성자</td>
+    <td th:text="${#temporals.format(b.updateTime, 'yyyy.MM.dd')}">날짜</td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <title>Product List</title>
+</head>
+<body>
+<h1>Product List</h1>
+<hr>
+<a href="/s/04/product/new">New Product</a>
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Product Name</th>
+    <th>Price</th>
+    <th>Action</th>
+  </tr>
+  <!--/*@thymesVar id="products" type="sb.sbs.study.jpa.product.Product"*/-->
+  <tr th:each="p : ${products}">
+    <td th:text="${p.id}"></td>
+    <td th:text="${p.name}"></td>
+    <td th:text="${p.price}"></td>
+    <td>
+      <a th:href="@{/s/c04/api/product/delete/{id}(id=${p.id})}">
+        Delete
+      </a>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>블로그</title>
+</head>
+<body>
+<div sec:authorize="!isAuthenticated()">
+  <a th:href="@{/s/blog/login}">로그인</a> | <a th:href="@{/s/blog/join}">회원가입</a>
+</div>
+<div sec:authorize="isAuthenticated()">
+  <span th:text="${#authentication.name}">사용자</span>님 환영합니다!
+  <a th:href="@{/s/blog/new}">새 글 쓰기</a> | <a th:href="@{/s/blog/logout_proc}">로그아웃</a>
+</div>
+<hr>
+<table>
+  <tr>
+    <td>ID</td>
+    <td>제목</td>
+    <td></td>
+  </tr>
+  <tr th:each="a : ${articles}" th:id="'article-' + ${a.id}">
+    <td>
+      <a th:href="@{/s/blog/{id}(id=${a.id})}" th:text="${a.title}">제목</a>
+    </td>
+    <td>
+      <div sec:authorize="isAuthenticated()">
+        <button th:onclick="|location.href='@{/s/blog/new(id=${a.id})}'|">수정</button>
+        <button th:onclick="|deleteArticle(${a.id})|">삭제</button>
+      </div>
+    </td>
+  </tr>
+</table>
+<script>
+  function deleteArticle(id) {
+    if (confirm('정말로 삭제하시겠습니까?')) {
+      fetch(`/s/api/blog/article/${id}`, {method: 'DELETE'}).then(res => {
+        if (res.ok) {
+          alert('삭제되었습니다');
+          document.getElementById('article-' + id).remove();
+        } else {
+          alert('삭제 실패: 권한이 없거나 오류가 발생했습니다');
+        }
+      });
+    }
+  }
+</script>
+</body>
+</html>

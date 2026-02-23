@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+  <bean id="c02_studentC" class="study.ch02_start.bean.Student">
+    <constructor-arg index="0" value="홍길동" type="java.lang.String"/>
+    <constructor-arg index="1" value="22" type="int"/>
+    <constructor-arg index="2">
+      <array>
+        <value>수영</value>
+        <value>요리</value>
+      </array>
+    </constructor-arg>
+    <property name="height" value="187"/>
+    <property name="weight" value="84"/>
+  </bean>
+  <bean id="c02_studentD" class="study.ch02_start.bean.Student">
+    <constructor-arg index="0" value="장길산" type="java.lang.String"/>
+    <constructor-arg index="1" value="33" type="int"/>
+    <constructor-arg index="2">
+      <array>
+        <value>독서</value>
+        <value>음악</value>
+      </array>
+    </constructor-arg>
+    <property name="height" value="180"/>
+    <property name="weight" value="60"/>
+  </bean>
+</beans>

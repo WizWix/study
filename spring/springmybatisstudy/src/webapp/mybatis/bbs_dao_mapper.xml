@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="study.bbs.dao.IDao">
+  <insert id="writeDao">
+    INSERT INTO JAVALINK.MYBATIS_BBS (mId, mWriter, mContent)
+    VALUES (JAVALINK.MYBATIS_BBS_SEQ.nextval, #{param1}, #{param2})
+  </insert>
+  <select id="listDao" resultType="study.bbs.dto.ContentDto">
+    SELECT *
+    FROM JAVALINK.MYBATIS_BBS
+    ORDER BY mId DESC
+  </select>
+  <select id="viewDao" resultType="study.bbs.dto.ContentDto">
+    SELECT *
+    FROM JAVALINK.MYBATIS_BBS
+    WHERE mId = #{param1}
+  </select>
+  <delete id="deleteDao">
+    DELETE
+    FROM JAVALINK.MYBATIS_BBS
+    WHERE mId = #{param1}
+  </delete>
+</mapper>

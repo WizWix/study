@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+  <bean id="ch07_student_advice2" class="study.ch07_aop.student.advice2.Ch07StudentAdvice2">
+    <property name="name" value="홍길동"/>
+    <property name="age" value="10"/>
+    <property name="gradeNum" value="3"/>
+    <property name="classNum" value="5"/>
+  </bean>
+  <bean id="ch07_worker_advice2" class="study.ch07_aop.student.advice2.Ch07WorkerAdvice2">
+    <property name="name" value="홍길순"/>
+    <property name="age" value="35"/>
+    <property name="job" value="개발자"/>
+  </bean>
+
+  <bean id="ch07_logger_advice2" class="study.ch07_aop.student.advice2.Ch07LogAopAdvice2"/>
+  <aop:config>
+    <aop:pointcut id="pc" expression="within(study.ch07_aop.student.advice2.*)"/>
+    <aop:aspect id="ch07_logger" ref="ch07_logger_advice2">
+      <aop:around pointcut-ref="pc" method="around"/>
+      <aop:before pointcut-ref="pc" method="beforeAdvice"/>
+      <aop:after-returning pointcut-ref="pc" method="afterReturningAdvice"/>
+      <aop:after-throwing pointcut-ref="pc" method="afterThrowingAdvice"/>
+      <aop:after pointcut-ref="pc" method="afterAdvice"/>
+    </aop:aspect>
+  </aop:config>
+</beans>

@@ -1,0 +1,145 @@
+EXEC DROPTABLE('JAVALINK.T_BOOK');
+EXEC DROPTABLE('JAVALINK.T_CUSTOMER');
+EXEC DROPTABLE('JAVALINK.T_ORDER');
+
+CREATE TABLE JAVALINK.T_BOOK
+  AS
+    SELECT
+      BOOKID,
+      BOOKNAME,
+      PUBLISHER,
+      PRICE
+    FROM
+      MADANG.BOOK;
+
+CREATE TABLE JAVALINK.T_CUSTOMER
+  AS
+    SELECT
+      CUSTOMERID,
+      NAME,
+      ADDRESS,
+      PHONE
+    FROM
+      MADANG.CUSTOMER;
+
+CREATE TABLE JAVALINK.T_ORDER
+  AS
+    SELECT
+      ORDERID,
+      CUSTOMERID,
+      BOOKID,
+      SALEPRICE,
+      ORDERDATE
+    FROM
+      MADANG.ORDERS;
+--------------------------------------------------------------------------------
+-- VIEW
+-- 01. 주소에 '대한민국'을 포함하는 고객들로 구성된 뷰를 만들고 조회하시오
+--     뷰의 이름은 vw_Customer로 설정하시오
+EXEC DROPVIEW('JAVALINK.VW_CUSTOMER');
+CREATE OR REPLACE VIEW VW_CUSTOMER AS
+  SELECT
+    CUSTOMERID,
+    NAME,
+    ADDRESS,
+    PHONE
+  FROM
+    JAVALINK.T_CUSTOMER
+  WHERE
+    ADDRESS LIKE '%대한민국%';
+SELECT * FROM VW_CUSTOMER;
+-- 02. Orders 테이블에 고객이름과 도시이름을 바로 획인할 수 있는 뷰를 생성한 후, '김연아' 고객이 구입한 도서의 주문번호, 도서이름，주문액을 보이시오
+EXEC DROPVIEW('JAVALINK.VW_ORDER');
+CREATE OR REPLACE VIEW VW_ORDER AS
+  SELECT
+    O.CUSTOMERID AS CID,
+    C.NAME       AS NAME,
+    C.ADDRESS    AS ADDR,
+    O.ORDERID    AS OID,
+    B.BOOKNAME   AS BOOKNAME,
+    O.SALEPRICE  AS PRICE
+  FROM
+         JAVALINK.T_ORDER O
+    JOIN JAVALINK.T_CUSTOMER C ON O.CUSTOMERID = C.CUSTOMERID
+    JOIN JAVALINK.T_BOOK     B ON O.BOOKID = B.BOOKID
+  ORDER BY
+    O.CUSTOMERID;
+SELECT * FROM VW_ORDER;
+SELECT NAME, OID, BOOKNAME, PRICE FROM VW_ORDER WHERE NAME='김연아';
+-- 03. 위에서 생성한 뷰 vw_Customer는 주소가 대한민국인 고객을 보여준다.
+--     이 뷰를 영국을 주소로 가진 고객으로 변경하시오 phone 속성은 필요 없으므로 포함시키지 마시오
+CREATE OR REPLACE VIEW VW_CUSTOMER AS
+  SELECT
+    CUSTOMERID,
+    NAME,
+    ADDRESS
+  FROM
+    JAVALINK.T_CUSTOMER
+  WHERE
+    ADDRESS LIKE '%영국%';
+SELECT * FROM VW_CUSTOMER;
+-- 04. 위에서 생성한 뷰 vw_Customer를 삭제하시오
+DROP VIEW VW_CUSTOMER;
+-- 05. 다음에 해당하는 뷰를 작성하시오 (데이터는 마당서점 데이터베이스를 이용한다.)
+--     (1) 판매가격이 20,000원 이상인 도서의 도서번호，도서이름，고객 이름，출판사，판매가격을 보여주는 highorders 뷰를 생성하시오.
+--     (2) 생성한 뷰를 이용하여 판매된 도서의 이름과 고객의 이름을 출력하는 SQL문을 작성하시오.
+--     (3) highorders 뷰를 변경하고자 한다. 판매가격 속성을 삭제히는 명령을 수행하시오. 삭제 후 (2)번 SQL 문을 다시 수행하시오.
+EXEC DROPVIEW('JAVALINK.HIGHORDERS');
+CREATE OR REPLACE VIEW HIGHORDERS AS
+  SELECT
+    O.BOOKID    AS BID,
+    B.BOOKNAME  AS BOOKNAME,
+    C.NAME      AS NAME,
+    B.PUBLISHER AS PUBLISHER,
+    O.SALEPRICE AS PRICE
+  FROM
+         JAVALINK.T_ORDER O
+    JOIN JAVALINK.T_BOOK     B ON O.BOOKID = B.BOOKID
+    JOIN JAVALINK.T_CUSTOMER C ON O.CUSTOMERID = C.CUSTOMERID
+  WHERE
+    B.PRICE >= 20000;
+
+SELECT
+  *
+FROM
+  HIGHORDERS;
+--
+SELECT
+  BOOKNAME,
+  NAME
+FROM
+  HIGHORDERS;
+--
+CREATE OR REPLACE VIEW HIGHORDERS AS
+  SELECT
+    O.BOOKID    AS BID,
+    B.BOOKNAME  AS BOOKNAME,
+    C.NAME      AS NAME,
+    B.PUBLISHER AS PUBLISHER
+  FROM
+         JAVALINK.T_ORDER O
+    JOIN JAVALINK.T_BOOK     B ON O.BOOKID = B.BOOKID
+    JOIN JAVALINK.T_CUSTOMER C ON O.CUSTOMERID = C.CUSTOMERID;
+SELECT * FROM HIGHORDERS;
+--
+SELECT
+  BOOKNAME,
+  NAME
+FROM
+  HIGHORDERS;
+--
+--
+-- INDEX
+-- 01. Book 테이블의 bookname 열을 대상으로 인텍스 ix_Book을 생성하시오
+EXEC DROPINDEX('JAVALINK.IX_BOOK');
+EXEC DROPINDEX('JAVALINK.IX_BOOK2');
+CREATE INDEX IX_BOOK ON
+  JAVALINK.T_BOOK (BOOKNAME);
+-- 02. Book 테이블의 publisher, price 열을 대상으로 인텍스 ix_Book2를 생성하시오
+CREATE INDEX IX_BOOK2 ON
+  JAVALINK.T_BOOK (PUBLISHER, PRICE);
+-- 03. 인텍스 ix_Book을 재생성하시오
+ALTER INDEX IX_BOOK REBUILD;
+-- 04. 인텍스 ix_Book을 삭제하시오
+DROP INDEX IX_BOOK;
+--

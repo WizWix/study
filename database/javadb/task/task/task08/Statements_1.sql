@@ -1,0 +1,98 @@
+-- Login as Madang
+CLEAR SCREEN;
+
+-- 01: 가격이 가장 비싼도서의 이름을 보이시오
+SELECT
+  BOOKNAME,
+  PRICE
+FROM
+  MADANG.BOOK
+WHERE
+  PRICE = (
+    SELECT
+      MAX (PRICE)
+    FROM
+      MADANG.BOOK
+  );
+-- 02: 도서를 구매한 적이 있는 고객의 이름을 검색하시오
+SELECT
+  NAME
+FROM
+  MADANG.CUSTOMER
+WHERE
+  CUSTOMERID IN (
+    SELECT
+      CUSTOMERID
+    FROM
+      MADANG.ORDERS
+  )
+ORDER BY
+  NAME;
+-- 03: 대한미디어에서 출판한 도서를 구매한 고객의 이름을 보이시오
+SELECT
+  C.NAME,
+  B.BOOKNAME,
+  B.PUBLISHER
+FROM
+       MADANG.CUSTOMER C
+  JOIN MADANG.ORDERS O ON C.CUSTOMERID = O.CUSTOMERID
+  JOIN MADANG.BOOK   B ON O.BOOKID = B.BOOKID
+WHERE
+  B.BOOKID IN (
+    SELECT
+      BOOKID
+    FROM
+      MADANG.BOOK
+    WHERE
+      PUBLISHER = '대한미디어'
+  );
+-- 04: 출판사별로 출판사의 평균도서 가격 보다 비싼 도서를 구하시오
+SELECT
+  B.BOOKNAME,
+  B.PUBLISHER,
+  B.PRICE,
+  A.AVG
+FROM
+       MADANG.BOOK B
+  JOIN (
+    SELECT
+      PUBLISHER,
+      ROUND (AVG (PRICE), 2) AVG
+    FROM
+      MADANG.BOOK
+    GROUP BY
+      PUBLISHER
+  ) A ON B.PUBLISHER = A.PUBLISHER
+WHERE
+  B.PRICE > A.AVG;
+-- 05: 도서를 주문하지 않은 고객의 이름을 보이시오
+SELECT
+  C.NAME
+FROM
+  MADANG.CUSTOMER C
+WHERE
+  NOT EXISTS (
+    SELECT
+      CUSTOMERID
+    FROM
+      MADANG.ORDERS O
+    WHERE
+      O.CUSTOMERID = C.CUSTOMERID
+  )
+ORDER BY
+  C.NAME;
+-- 06: 주문이 있는 고객의 이름과 주소를 보이시오
+SELECT
+  C.NAME,
+  C.ADDRESS
+FROM
+  MADANG.CUSTOMER C
+WHERE
+  EXISTS (
+    SELECT
+      CUSTOMERID
+    FROM
+      MADANG.ORDERS O
+    WHERE
+      O.CUSTOMERID = C.CUSTOMERID
+  );

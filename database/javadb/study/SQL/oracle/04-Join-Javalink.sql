@@ -1,0 +1,159 @@
+-- #### Run as javalink ####
+CLEAR SCREEN;
+
+SELECT
+  E.DEPARTMENT_ID,
+  D.DEPARTMENT_NAME,
+  E.FIRST_NAME,
+  E.LAST_NAME
+FROM
+  E_EMP E,
+  E_DEP D
+WHERE
+  D.DEPARTMENT_ID = E.DEPARTMENT_ID;
+-- Join
+-- 1. ANSI Join
+--    - Cross Join
+--    - Inner Join
+--    - Natural Join
+--    - Outer Join
+-- 2. Oracle Join
+--    - Cross Join
+--    - Equi / Non-equi Join
+--    - Self Join
+--    - Outer Join
+------------- ORACLE JOIN -------------
+-- Oracle Cross Join: 하나 이상의 테이블 결합
+SELECT
+  *
+FROM
+  E_EMP,
+  E_DEP;
+
+-- Oracle Equi / Non-equi Join: 동일 열 기준으로 Join (가장 많이 사용)
+SELECT
+  E.FULL_NAME,
+  D.DEPARTMENT_NAME
+FROM
+  E_EMP E,
+  E_DEP D
+WHERE
+  D.DEPARTMENT_ID = E.DEPARTMENT_ID;
+
+SELECT
+  E.FULL_NAME,
+  D.DEPARTMENT_NAME
+FROM
+  E_EMP E,
+  E_DEP D,
+  E_JOB J
+WHERE
+  UPPER (J.JOB_TITLE) LIKE '%MANAGER%'
+  AND E.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+SELECT
+  E.FULL_NAME,
+  E.SALARY,
+  G.GRADE,
+  D.DEPARTMENT_NAME
+FROM
+  E_EMP  E,
+  E_SALG G,
+  E_DEP  D
+WHERE
+    E.DEPARTMENT_ID = D.DEPARTMENT_ID
+  AND E.SALARY BETWEEN G.LOSAL AND G.HISAL
+ORDER BY
+  E.FULL_NAME;
+
+-- Oracle Self Join: 자기 자신과 Join
+SELECT
+  E1.FULL_NAME AS "EMPLOYEE",
+  E2.FULL_NAME AS "MANAGER"
+FROM
+  E_EMP E1,
+  E_EMP E2
+WHERE
+  E1.MANAGER_ID = E2.EMPLOYEE_ID
+ORDER BY
+  E1.FULL_NAME;
+
+SELECT
+  E1.FULL_NAME AS "EMPLOYEE",
+  E2.FULL_NAME AS "MANAGER",
+  J.JOB_TITLE  AS "JOB"
+FROM
+  E_EMP E1,
+  E_JOB J,
+  E_EMP E2
+WHERE
+    E1.JOB_ID = J.JOB_ID
+  AND E1.MANAGER_ID = E2.EMPLOYEE_ID
+  AND UPPER (E2.LAST_NAME) = 'KING'
+ORDER BY
+  E1.FULL_NAME;
+
+-- Oracle Outer Join: 2개 이상의 테이블 Join 시, 한쪽 테이블에는 존재하나 다른쪽 테이블에는 존재하지 않는 경우, 해당 데이터가 출력되지 않는 문제 해결
+SELECT
+  E1.FULL_NAME AS "EMPLOYEE",
+  E2.FULL_NAME AS "MANAGER"
+FROM
+  E_EMP E1,
+  E_EMP E2
+WHERE
+  E1.MANAGER_ID = E2.EMPLOYEE_ID (+)
+ORDER BY
+  E1.FULL_NAME;
+--
+SELECT
+  C.NAME,
+  SUM (O.SALEPRICE)
+FROM
+  MADANG.CUSTOMER C,
+  MADANG.ORDERS   O
+WHERE
+  C.CUSTOMERID = O.CUSTOMERID (+)
+GROUP BY
+  C.NAME;
+
+------------- ANSI JOIN -------------
+-- ANSI Cross Join: Oracle Cross Join과 동일
+SELECT
+  *
+FROM
+       E_EMP
+  CROSS JOIN E_DEP;
+
+-- ANSI Inner Join: Oracle Equi / Non-equi Join과 동일 (INNER 생략 가능: 기본값)
+SELECT
+  E.FULL_NAME,
+  D.DEPARTMENT_NAME
+FROM
+       E_EMP E
+  INNER JOIN E_DEP D ON D.DEPARTMENT_ID = E.DEPARTMENT_ID;
+
+SELECT
+  E.FULL_NAME,
+  D.DEPARTMENT_NAME
+FROM
+       E_EMP E
+  INNER JOIN E_DEP D USING (DEPARTMENT_ID)
+ORDER BY
+  E.FULL_NAME;
+
+-- ANSI Natural Join: Inner Join 축약형 (ON, USING 생략)
+SELECT
+  E.FULL_NAME,
+  D.DEPARTMENT_NAME
+FROM
+       E_EMP E
+  NATURAL JOIN E_DEP D
+ORDER BY
+  E.FULL_NAME;
+
+-- ANSI Outer Join: Oracle Outer Join과 동일
+SELECT
+  *
+FROM
+  E_EMP E
+  LEFT OUTER JOIN E_DEP D ON D.DEPARTMENT_ID = E.DEPARTMENT_ID;

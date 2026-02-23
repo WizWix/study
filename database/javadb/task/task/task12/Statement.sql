@@ -1,0 +1,95 @@
+-- #### Run as JAVALINK ####
+CLEAR SCREEN;
+SET SERVEROUTPUT ON;
+
+EXEC DROPTABLE('JAVALINK.B01');
+
+CREATE TABLE B01
+  AS
+    SELECT
+      *
+    FROM
+      M_BOOK;
+
+-- Q1. BOOK 테이블에 한 개의 TUPLE을 삽입하는 프로시저
+
+EXEC DROPPROCEDURE('JAVALINK.BIST');
+
+CREATE OR REPLACE PROCEDURE BIST (
+  BID   IN B01.BOOKID%TYPE,
+  NAME  IN B01.BOOKNAME%TYPE,
+  PUB   IN B01.PUBLISHER%TYPE,
+  PRICE IN B01.PRICE%TYPE
+) IS
+BEGIN
+  INSERT INTO B01 VALUES (BID,
+                          NAME,
+                          PUB,
+                          PRICE);
+
+END;
+/
+EXEC BIST(13, '스포츠과학', '마당과학서적', 25000);
+
+-- Q2. 동일한 도서가 있는지 확인한 후 삽입하는 프로시저
+EXEC DROPPROCEDURE('JAVALINK.BIST2');
+
+CREATE OR REPLACE PROCEDURE BIST2 (
+  VBID   IN B01.BOOKID%TYPE,
+  VNAME  IN B01.BOOKNAME%TYPE,
+  VPUB   IN B01.PUBLISHER%TYPE,
+  VPRICE IN B01.PRICE%TYPE
+) AS
+  CNT NUMBER;
+BEGIN
+  SELECT
+    COUNT (*)
+  INTO CNT
+  FROM
+    B01
+  WHERE
+    BOOKNAME = VNAME;
+
+  IF CNT != 0 THEN UPDATE B01
+  SET
+    PRICE = VPRICE
+  WHERE
+    BOOKNAME = VNAME;
+
+  ELSE INSERT INTO B01 VALUES (VBID,
+                               VNAME,
+                               VPUB,
+                               VPRICE);
+
+  END IF;
+
+END;
+/
+
+-- 오직 '스포츠과학'과 40000만 중요함
+EXEC BIST2(0, '스포츠과학', '', 40001);
+-- Q3. BOOK 테이블에 저장된 도서의 평균 가격을 반환하는 프로시저
+EXEC DROPPROCEDURE('JAVALINK.BAVG');
+
+CREATE OR REPLACE PROCEDURE BAVG (
+  AVAL OUT NUMBER
+) IS
+BEGIN
+  SELECT
+    AVG (PRICE)
+  INTO AVAL
+  FROM
+    B01
+  WHERE
+    PRICE IS NOT NULL;
+
+END;
+/
+
+DECLARE
+  AAVAL NUMBER;
+BEGIN
+  BAVG (AAVAL);
+  DBMS_OUTPUT.PUT_LINE (AAVAL);
+END;
+/

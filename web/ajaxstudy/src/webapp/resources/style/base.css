@@ -1,0 +1,50 @@
+@import url('//cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+html {
+  font-family: 'Pretendard Variable', 'Noto Sans KR', sans-serif !important;
+  font-weight: 400;
+}
+
+/* Body */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: calc(1.375rem + 1.5vw);
+}
+
+p {
+  margin-block-start: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+/* Table */
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 5px;
+}
+
+th {
+  background-color: lightgray;
+}
+
+/* Textarea */
+textarea {
+  font-family: 'Pretendard Variable', 'Noto Sans KR', sans-serif !important;
+  font-weight: 400;
+}
+
+/* ETC */
+/*noinspection CssUnusedSymbol*/
+.noselect {
+  -webkit-user-select: none;
+  user-select: none;
+}
